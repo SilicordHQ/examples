@@ -47,6 +47,8 @@ Replace `gateway-bot` with the name of the selected example. Building and exerci
 
 ## Resources
 
+- [Discord community](https://discord.gg/Pe9BpwgtZr) for questions and discussion
+- [Bot template](https://github.com/SilicordHQ/bot-template) to start your own bot, or the [community bot](https://github.com/SilicordHQ/community-bot) for a complete implementation
 - [Silicord documentation](https://silicord.netlify.app/) and [v0.4.0 API reference](https://silicord.netlify.app/reference/)
 - [Discord bot setup](https://silicord.netlify.app/bot-setup/) and [Discord permission reference](https://docs.discord.com/developers/topics/permissions)
 - [Support](https://github.com/SilicordHQ/.github/blob/main/SUPPORT.md), [Code of Conduct](https://github.com/SilicordHQ/.github/blob/main/CODE_OF_CONDUCT.md), and [Security Policy](https://github.com/SilicordHQ/.github/blob/main/SECURITY.md)
