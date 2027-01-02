@@ -1,13 +1,13 @@
 {
-  "originHash" : "6bb81e035b071b74f2715f8d27891a0e7045fdcd01a447be89c029ecb969c74d",
+  "originHash" : "b2e80d69c59764d674c8ea9ce4a94462426a1f16c316f32e775c15186d867f28",
   "pins" : [
     {
       "identity" : "silicord",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SilicordHQ/silicord.git",
       "state" : {
-        "revision" : "51109908a048833a21a028fd79ecbb7cf58205e4",
-        "version" : "0.4.0"
+        "revision" : "f6c095426d717f9044f0deecb4c5dbc91ccc6904",
+        "version" : "0.5.0"
       }
     }
   ],

@@ -1,12 +1,12 @@
 # Silicord examples
 
-Standalone SwiftPM examples for [Silicord v0.4.0](https://github.com/SilicordHQ/silicord/releases/tag/v0.4.0). Each directory has its own manifest, lockfile, source, and environment template. Silicord is the only package dependency.
+Standalone SwiftPM examples for [Silicord v0.5.0](https://github.com/SilicordHQ/silicord/releases/tag/v0.5.0). Each directory has its own manifest, lockfile, source, and environment template. Silicord is the only package dependency.
 
 | Example | What it demonstrates |
 | --- | --- |
 | [Gateway bot](gateway-bot/README.md) | Listen for new guild messages and reply to `!ping` in one channel. |
 | [Slash commands](slash-commands/README.md) | Register one guild command and handle it over the Gateway with an ephemeral reply. |
-| [Message history](message-history/README.md) | Page through message history, edit a bot-authored message, and add and read reactions. |
+| [Message history](message-history/README.md) | Page through message history, edit a bot-authored message, update an embed, and add and read reactions. |
 | [Guild management](guild-management/README.md) | Inspect guild resources, create a channel and role, assign the role to a member, and opt in to rename or cleanup operations. |
 
 ## Setup
@@ -49,7 +49,7 @@ Replace `gateway-bot` with the name of the selected example. Building and exerci
 
 - [Discord community](https://discord.gg/Pe9BpwgtZr) for questions and discussion
 - [Bot template](https://github.com/SilicordHQ/bot-template) to start your own bot, or the [community bot](https://github.com/SilicordHQ/community-bot) for a complete implementation
-- [Silicord documentation](https://silicord.netlify.app/) and [v0.4.0 API reference](https://silicord.netlify.app/reference/)
+- [Silicord documentation](https://silicord.netlify.app/) and [v0.5.0 API guide](https://github.com/SilicordHQ/silicord/blob/v0.5.0/README.md)
 - [Discord bot setup](https://silicord.netlify.app/bot-setup/) and [Discord permission reference](https://docs.discord.com/developers/topics/permissions)
 - [Support](https://github.com/SilicordHQ/.github/blob/main/SUPPORT.md), [Code of Conduct](https://github.com/SilicordHQ/.github/blob/main/CODE_OF_CONDUCT.md), and [Security Policy](https://github.com/SilicordHQ/.github/blob/main/SECURITY.md)
 - [MIT License](LICENSE)

@@ -9,7 +9,7 @@ let package = Package(
         .executable(name: "gateway-bot", targets: ["GatewayBot"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/SilicordHQ/silicord.git", exact: "0.4.0"),
+        .package(url: "https://github.com/SilicordHQ/silicord.git", exact: "0.5.0"),
     ],
     targets: [
         .executableTarget(

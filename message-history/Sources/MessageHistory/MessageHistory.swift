@@ -5,13 +5,14 @@ import Silicord
 @main
 struct MessageHistory {
     static func main() async {
-        let usage = "Usage: swift run message-history --history | --write-demo"
+        let usage = "Usage: swift run message-history --history | --write-demo | --embed-demo"
         let arguments = Array(CommandLine.arguments.dropFirst())
         if arguments == ["--help"] {
             print(usage)
             return
         }
-        guard arguments == ["--history"] || arguments == ["--write-demo"] else { fail(usage) }
+        guard arguments.count == 1, let action = arguments.first,
+              ["--history", "--write-demo", "--embed-demo"].contains(action) else { fail(usage) }
 
         let environment = ProcessInfo.processInfo.environment
         guard let token = environment["DISCORD_BOT_TOKEN"], !token.isEmpty,
@@ -22,12 +23,16 @@ struct MessageHistory {
 
         do {
             let rest = try DiscordRESTClient(botToken: token)
-            if arguments == ["--history"] {
+            if action == "--history" {
                 try await readHistory(in: channel, using: rest)
             } else {
                 let target = try await rest.channel(channel)
                 guard target.kind == .guildText else { fail("Choose an ordinary guild text channel.") }
-                try await editAndReact(in: channel, using: rest)
+                if action == "--embed-demo" {
+                    try await postStatus(in: channel, using: rest)
+                } else {
+                    try await editAndReact(in: channel, using: rest)
+                }
             }
         } catch let error as DiscordAPIError {
             fail("Discord returned HTTP \(error.statusCode).")
@@ -43,6 +48,16 @@ struct MessageHistory {
             let earlier = try await rest.messages(in: channel, cursor: .before(oldest.id), limit: 5)
             print("Older page: \(earlier.map(\.id))")
         }
+    }
+
+    private static func postStatus(in channel: ChannelID, using rest: DiscordRESTClient) async throws {
+        let pending = try DiscordOutboundEmbed(title: "Example job", description: "Running", color: 0xF5A623)
+        let finished = try DiscordOutboundEmbed(title: "Example job", description: "Complete", color: 0x248046)
+        let message = try await rest.createChannelMessage(.init(embeds: [pending]), in: channel)
+        print("Created status message \(message.id).")
+
+        let updated = try await rest.editChannelMessage(message.id, in: channel, embeds: .value([finished]))
+        print("Updated status message \(updated.id). Embeds: \(updated.embeds.count).")
     }
 
     private static func editAndReact(in channel: ChannelID, using rest: DiscordRESTClient) async throws {

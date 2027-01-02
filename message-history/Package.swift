@@ -9,7 +9,7 @@ let package = Package(
         .executable(name: "message-history", targets: ["MessageHistory"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/SilicordHQ/silicord.git", exact: "0.4.0"),
+        .package(url: "https://github.com/SilicordHQ/silicord.git", exact: "0.5.0"),
     ],
     targets: [
         .executableTarget(
